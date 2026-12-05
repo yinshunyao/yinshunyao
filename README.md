@@ -1,9 +1,9 @@
 - 👋 Hi, I'm **Shunyao Yin** (@yinshunyao)
-- 📫 Contact: **WeChat: 17302868369**
+- 🏢 Company site: **[hipp.site](http://hipp.site/)** · WeChat: **17302868369**
 
 ## About Me
 
-AI product engineer with hands-on experience in **local AI agent / operation-avatar systems**, **Python full-stack development**, **CV annotation system design**, and **end-to-end industrial / agricultural CV delivery** (data prep → train → deploy → serve).  
+AI product engineer with hands-on experience in **local AI agent / operation-avatar systems**, **Python full-stack development**, **model evaluation & collaborative review**, and **end-to-end industrial / agricultural CV delivery** (data prep → train → deploy → serve).  
 I focus on turning complex AI workflows into stable, usable products with clear architecture and efficient delivery — from **observe → plan → act loops on your own machine** to **config-driven multi-model inference** for field devices and production lines.
 
 ## Core Technical Strengths
@@ -11,7 +11,7 @@ I focus on turning complex AI workflows into stable, usable products with clear 
 - **Local agent platforms**: LLM planning with tool calling, capability registries, hard safety gates (path / lease / anti–fake-success), checkpoints, plan graphs, and PWA session shells
 - **Python engineering**: Django / FastAPI / Flask / gRPC, API design, service orchestration, and automation tooling
 - **AI application integration**: LLM integration (Qwen / OpenAI-compatible), agent execution flow design, mid-run reflect & post-hoc task review
-- **Data & annotation systems**: multi-source data ingestion, template-based annotation workflow, 3D annotation scenario support
+- **Model evaluation & review**: push detect/classify results, detailed box/class edits or quick whole-image review, recompute metrics from human ground truth; collaborative review also covers annotation-style correction
 - **CV/ML engineering**: PyTorch / OpenCV / NumPy; YOLO detect·segment·cls, RT-DETR / RF-DETR, ConvNeXt / timm, ArcFace; VOC/YOLO/COCO data pipelines and hard-case augmentation
 - **CV inference & deployment**: config-driven multi-root pipelines; **YOLO / ONNX Runtime / TensorRT** backends; per-class confidence & diagonal-size (`dia`) filters; relative-size rerank; Gradio + FastAPI / HTTP serving; encrypted customer-side train packages
 - **Delivery & maintainability**: modular architecture, environment bootstrap scripts, reproducible local deployment, and operation-friendly design
@@ -22,7 +22,7 @@ I focus on turning complex AI workflows into stable, usable products with clear 
 
 Not a chat-only bot. **fawai-avatar** is a long-running assistant on your machine: understand the goal → observe the environment → plan the next step → run tools / files / shell (and desktop input when available) → verify again. You talk from a LAN PWA (or optional tunnel); the work stays **local**.
 
-Open project: **[yinshunyao/fawai-avatar](https://github.com/yinshunyao/fawai-avatar)**
+Open project: **[yinshunyao/fawai-avatar](https://github.com/yinshunyao/fawai-avatar)** · Site: [hipp.site/fawai/](http://hipp.site/fawai/)
 
 ![fawai-avatar session list](./fawai-avatar-session.png)
 
@@ -69,7 +69,7 @@ Open inference reference: **[yinshunyao/script](https://github.com/yinshunyao/sc
 **Serving & quality loop**
 
 - Gradio test UI + FastAPI REST (`/insect_3_predict`), health checks, warmup, hot profile switching, TensorRT / batch / multi-process pools for GPU throughput
-- Built-in Pascal VOC validation, incremental batch resume, Label Studio hard-case export, and offline det/cls threshold grid search
+- Built-in Pascal VOC validation, incremental batch resume, hard-case export, and offline det/cls threshold grid search
 
 **Beijing competition stack (`det-v2.0.5` + `cls-3.12.2`)**
 
@@ -103,23 +103,22 @@ Open project: **[yinshunyao/scanly](https://github.com/yinshunyao/scanly)**
 | Images with ≥1 hit (has GT) | **212 / 234** |
 | Online latency (CUDA ORT, warmed) | ≈ **33–38 ms**/image |
 
-### 4) AI Annotation Product — Data Access & Annotation Efficiency
+### 4) hipp-metric — Model Evaluation & Collaborative Review
 
-- Delivered **multi-source data access** in one entry point (local upload, HTTP incremental pull, MinIO/SFTP/FTP, etc.)
-![Multi-source Data Access](./01%20%E6%95%B0%E6%8D%AE%E6%8E%A5%E5%85%A5%E6%96%B9%E5%BC%8F.png)
+Platform product for **pushing detection / classification results**, human review (edit boxes & classes, or quick whole-image pass), then **recomputing algorithm metrics from human ground truth**. Collaborative review also covers annotation-style correction — so evaluation and review stay in one place.
 
-- Added **data preview before source creation** to reduce wrong-data ingestion risk and improve data preparation quality
-![Data Preview Before Creation](./02%20%E6%95%B0%E6%8D%AE%E9%A2%84%E8%A7%88.png)
+Open project: **[yinshunyao/hipp-metric](https://github.com/yinshunyao/hipp-metric)** · Live: [hipp.site/metric/](http://hipp.site/metric/)
 
-- Enabled **intelligent code generation for annotation templates**, significantly reducing configuration cost for complex tasks
-![Annotation Template Code Generation](./03%20%E6%A0%87%E6%B3%A8%E6%A8%A1%E6%9D%BF%E4%BB%A3%E7%A0%81%E6%99%BA%E8%83%BD%E7%94%9F%E6%88%90.png)
+![hipp-metric projects](./hipp-metric-projects.jpg)
 
-- Supported **3D point-cloud cuboid annotation** workflows, expanding product capability to advanced spatial scenarios
-![3D Annotation Workflow](./04%203D%E6%A0%87%E6%B3%A8.png)
+- **Ingest**: projects with detect / classify / detect+cls; push samples via API (`image_url` or upload + `objects[]`)
+- **Review**: detailed edit or quick review; per-sample status and stats; read-only share links
+- **Metrics**: after review, recompute detection / classification metrics and confusion from human labels
+- **Identity**: shared login with the hipp platform (product code `metric`); site path `/metric/`
 
-### 5) hipp-or — Intelligent Requirements Analysis Product
+### 5) hipp-or — Intelligent Requirements Analysis
 
-Product **hipp-or** (“clarify the requirement before talking implementation”): multi-client LLM requirements consulting with wallet billing, built on [kinit](https://github.com/vvandk/kinit) and wired to **Dify** (keys stay server-side) plus shared identity/wallet via **hipp-manager** (product code `or`).
+Product **hipp-or** (“clarify the requirement before talking implementation”): multi-client LLM requirements consulting with wallet billing, wired to **Dify** (keys stay server-side) plus shared identity/wallet via **hipp-manager** (product code `or`).
 
 Open project: **[yinshunyao/hipp-or](https://github.com/yinshunyao/hipp-or)** · Live: [hipp.site/or/](http://hipp.site/or/)
 
@@ -132,6 +131,19 @@ Open project: **[yinshunyao/hipp-or](https://github.com/yinshunyao/hipp-or)** ·
 - **Monetization**: SMS/password login with SSO to `/mgr/`; wallet recharge & session deduct; ecommerce short-link one-shot cards (`/a/{token}`)
 - **Ops**: same-site subpath deploy (`/or/`, `/or/manager/`, `/or/api/`); agent configs in admin (`vadmin_agent`) without shipping Dify secrets to clients
 
+## Platform (hipp.site)
+
+Company site for **成都智臻善算科技有限公司**: [hipp.site](http://hipp.site/) · source [yinshunyao/hipp-main](https://github.com/yinshunyao/hipp-main)
+
+| Path | Product |
+|:---|:---|
+| [/fawai/](http://hipp.site/fawai/) | fawai-avatar (open-source local avatar; promo page) |
+| [/cv/](http://hipp.site/cv/) | Visual asset shelf (datasets / models / inference APIs) |
+| [/metric/](http://hipp.site/metric/) | Model evaluation & collaborative review |
+| [/or/](http://hipp.site/or/) | Requirements analysis |
+| [/vf/](http://hipp.site/vf/) | VoiceFix cloud dubbing |
+| [/cert/](http://hipp.site/cert/) | HTTPS certificate ops |
+
 ## Open Repositories
 
 | Repo | Description |
@@ -139,12 +151,14 @@ Open project: **[yinshunyao/hipp-or](https://github.com/yinshunyao/hipp-or)** ·
 | [yinshunyao/fawai-avatar](https://github.com/yinshunyao/fawai-avatar) | Local PC/phone operation avatar (observe → plan → act; PWA session) |
 | [yinshunyao/script](https://github.com/yinshunyao/script) | Insect pest config-driven multi-root inference (Gradio + REST) |
 | [yinshunyao/scanly](https://github.com/yinshunyao/scanly) | Furniture edge-banding defect train / eval / edge serve |
+| [yinshunyao/hipp-metric](https://github.com/yinshunyao/hipp-metric) | Model evaluation & human review (metrics from ground truth) |
 | [yinshunyao/hipp-or](https://github.com/yinshunyao/hipp-or) | Intelligent requirements analysis (Web / admin / mini program) |
+| [yinshunyao/hipp-main](https://github.com/yinshunyao/hipp-main) | Company site (`hipp.site`) landing pages |
 | [yinshunyao/yinshunyao](https://github.com/yinshunyao/yinshunyao) | This GitHub profile README |
 
 ## Collaboration Focus
 
-- Open to collaborations on **local AI agents / operation avatars**, **AI products**, **LLM conversational apps**, **Web backend systems**, **CV data/annotation platforms**, **agricultural / industrial CV**, and **CV inference / MLOps delivery**
+- Open to collaborations on **local AI agents / operation avatars**, **AI products**, **LLM conversational apps**, **Web backend systems**, **model evaluation / review loops**, **agricultural / industrial CV**, and **CV inference / MLOps delivery**
 - Strong preference for projects that require both **engineering depth** and **product delivery speed**
 
 <!---

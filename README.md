@@ -3,14 +3,14 @@
 
 ## About Me
 
-AI product engineer with hands-on experience in **local AI agent / operation-avatar systems**, **Python full-stack development**, **model evaluation & collaborative review**, and **end-to-end industrial / agricultural CV delivery** (data prep → train → deploy → serve).  
-I focus on turning complex AI workflows into stable, usable products with clear architecture and efficient delivery — from **observe → plan → act loops on your own machine** to **config-driven multi-model inference** for field devices and production lines.
+AI product engineer with hands-on experience in **Python full-stack development**, **model evaluation & collaborative review**, **classification sample curation**, and **end-to-end industrial / agricultural CV delivery** (data prep → train → deploy → serve).  
+I focus on turning complex AI workflows into stable, usable products with clear architecture and efficient delivery — from **curating Gallery pools and soft labels without rewriting trees** to **config-driven multi-model inference** for field devices and production lines.
 
 ## Core Technical Strengths
 
-- **Local agent platforms**: LLM planning with tool calling, capability registries, hard safety gates (path / lease / anti–fake-success), checkpoints, plan graphs, and PWA session shells
+- **Sample & dataset tooling**: class-pool browsing, Gallery selection, soft relabel / pose subtypes, soft-delete with SQLite marks and page-scale batch ops
 - **Python engineering**: Django / FastAPI / Flask / gRPC, API design, service orchestration, and automation tooling
-- **AI application integration**: LLM integration (Qwen / OpenAI-compatible), agent execution flow design, mid-run reflect & post-hoc task review
+- **AI application integration**: LLM integration (Qwen / OpenAI-compatible), conversational product flows, mid-run reflect & post-hoc task review
 - **Model evaluation & review**: push detect/classify results, detailed box/class edits or quick whole-image review, recompute metrics from human ground truth; collaborative review also covers annotation-style correction
 - **CV/ML engineering**: PyTorch / OpenCV / NumPy; YOLO detect·segment·cls, RT-DETR / RF-DETR, ConvNeXt / timm, ArcFace; VOC/YOLO/COCO data pipelines and hard-case augmentation
 - **CV inference & deployment**: config-driven multi-root pipelines; **YOLO / ONNX Runtime / TensorRT** backends; per-class confidence & diagonal-size (`dia`) filters; relative-size rerank; Gradio + FastAPI / HTTP serving; encrypted customer-side train packages
@@ -18,31 +18,18 @@ I focus on turning complex AI workflows into stable, usable products with clear 
 
 ## Project Highlights
 
-### 1) fawai-avatar — Local Operation Avatar (PC / Phone)
+### 1) hipp-samples — Classification Sample Manager
 
-Not a chat-only bot. **fawai-avatar** is a long-running assistant on your machine: understand the goal → observe the environment → plan the next step → run tools / files / shell (and desktop input when available) → verify again. You talk from a LAN PWA (or optional tunnel); the work stays **local**.
+Browse dataset pools, pick Gallery items, soft-relabel or pose-split (back / belly / side), and soft-delete — **without rewriting the training folder tree**. Marks and folder indexes live in SQLite for fast resume.
 
-Open project: **[yinshunyao/fawai-avatar](https://github.com/yinshunyao/fawai-avatar)** · Site: [hipp.site/fawai/](http://hipp.site/fawai/)
+Open project: **[yinshunyao/hipp-samples](https://github.com/yinshunyao/hipp-samples)** · Release: [v0.1.0](https://github.com/yinshunyao/hipp-samples/releases/tag/v0.1.0)
 
-![fawai-avatar session list](./fawai-avatar-session.png)
+![hipp-samples Gallery grid](./hipp-samples-gallery.jpg)
 
-![fawai-avatar in-chat step stream](./fawai-avatar-steps.png)
-
-![fawai-avatar plan graph](./fawai-avatar-plan.png)
-
-**What it does today**
-
-- **Brain / Control / Observe**: planner never touches devices; control hard-runs tools with path & foreground-lease gates; observe feeds screen / AX / filesystem / tool digests back into planning
-- **Cross-device session**: local HTTP/WS gateway + phone/desktop PWA; in-chat step stream, live thinking, resume-from-step, voice ASR, zh/en UI
-- **Coding & files (background)**: precise patch, multi-file writes, code index / grep, Git, session Diff, version snapshots, Python session tools (`py_write` / `py_pip` / `py_run`)
-- **Complex-task plan mode**: orchestrator emits a digraph → supervisor nodes → executor steps; failed-node retry keeps completed work; explicit full replan only
-- **Memory & self-evolution**: personal lore (FTS), Skill library, script “shovels”; task review → checklist → backup then patch Skill / lesson / code / rules
-- **Platforms**: macOS desktop (coding + optional GUI); Linux headless (gateway + coding/files/shell); optional Playwright browser tools
-
-**Boundary (honest)**  
-Phone PWA is a **session client**, not on-device phone control. Arbitrary-App / Electron GUI grounding is still deepening; background coding and file loops are the strongest path today.
-
-**Internal eval (v0.1.3)** — weighted score **79.5 / B** (see repo `doc/版本/`)
+- **Curate in place**: mark / unmark Gallery samples; source folders stay put
+- **Soft labels**: relabel class or split pose subtypes without moving files
+- **Soft-delete for audit**: hide bad samples from train views; files remain on disk
+- **Throughput**: page-level mark / unmark / pose-split; export / import packs; numbered pager for multi-thousand pools
 
 ### 2) Insect Pest Recognition — Train-to-Serve CV Platform
 
@@ -109,7 +96,7 @@ Platform product for **pushing detection / classification results**, human revie
 
 Open project: **[yinshunyao/hipp-metric](https://github.com/yinshunyao/hipp-metric)** · Live: [hipp.site/metric/](http://hipp.site/metric/)
 
-![hipp-metric projects](./hipp-metric-projects.jpg)
+![hipp-metric quick review](./hipp-metric-quick-review.jpg)
 
 - **Ingest**: projects with detect / classify / detect+cls; push samples via API (`image_url` or upload + `objects[]`)
 - **Review**: detailed edit or quick review; per-sample status and stats; read-only share links
@@ -137,7 +124,6 @@ Company site for **成都智臻善算科技有限公司**: [hipp.site](http://hi
 
 | Path | Product |
 |:---|:---|
-| [/fawai/](http://hipp.site/fawai/) | fawai-avatar (open-source local avatar; promo page) |
 | [/cv/](http://hipp.site/cv/) | Visual asset shelf (datasets / models / inference APIs) |
 | [/metric/](http://hipp.site/metric/) | Model evaluation & collaborative review |
 | [/or/](http://hipp.site/or/) | Requirements analysis |
@@ -148,7 +134,7 @@ Company site for **成都智臻善算科技有限公司**: [hipp.site](http://hi
 
 | Repo | Description |
 |:---|:---|
-| [yinshunyao/fawai-avatar](https://github.com/yinshunyao/fawai-avatar) | Local PC/phone operation avatar (observe → plan → act; PWA session) |
+| [yinshunyao/hipp-samples](https://github.com/yinshunyao/hipp-samples) | Classification sample manager (Gallery / soft relabel / soft-delete) |
 | [yinshunyao/script](https://github.com/yinshunyao/script) | Insect pest config-driven multi-root inference (Gradio + REST) |
 | [yinshunyao/scanly](https://github.com/yinshunyao/scanly) | Furniture edge-banding defect train / eval / edge serve |
 | [yinshunyao/hipp-metric](https://github.com/yinshunyao/hipp-metric) | Model evaluation & human review (metrics from ground truth) |
@@ -158,7 +144,7 @@ Company site for **成都智臻善算科技有限公司**: [hipp.site](http://hi
 
 ## Collaboration Focus
 
-- Open to collaborations on **local AI agents / operation avatars**, **AI products**, **LLM conversational apps**, **Web backend systems**, **model evaluation / review loops**, **agricultural / industrial CV**, and **CV inference / MLOps delivery**
+- Open to collaborations on **AI products**, **LLM conversational apps**, **Web backend systems**, **model evaluation / review loops**, **sample & dataset curation tooling**, **agricultural / industrial CV**, and **CV inference / MLOps delivery**
 - Strong preference for projects that require both **engineering depth** and **product delivery speed**
 
 <!---

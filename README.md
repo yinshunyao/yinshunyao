@@ -8,9 +8,9 @@ I focus on turning complex AI workflows into stable, usable products with clear 
 
 ## Core Technical Strengths
 
-- **Sample & dataset tooling**: class-pool browsing, Gallery selection, soft relabel / pose subtypes, soft-delete with SQLite marks and page-scale batch ops
+- **Sample & dataset tooling**: class-pool browsing, Gallery selection, soft relabel / pose subtypes, soft-delete, and whole-image VOC box annotate with SQLite marks
 - **Python engineering**: Django / FastAPI / Flask / gRPC, API design, service orchestration, and automation tooling
-- **AI application integration**: LLM integration (Qwen / OpenAI-compatible), conversational product flows, mid-run reflect & post-hoc task review
+- **AI application integration**: LLM integration (Qwen / OpenAI-compatible), conversational product flows for requirements analysis
 - **Model evaluation & review**: push detect/classify results, detailed box/class edits or quick whole-image review, recompute metrics from human ground truth; collaborative review also covers annotation-style correction
 - **CV/ML engineering**: PyTorch / OpenCV / NumPy; YOLO detect·segment·cls, RT-DETR / RF-DETR, ConvNeXt / timm, ArcFace; VOC/YOLO/COCO data pipelines and hard-case augmentation
 - **CV inference & deployment**: config-driven multi-root pipelines; **YOLO / ONNX Runtime / TensorRT** backends; per-class confidence & diagonal-size (`dia`) filters; relative-size rerank; Gradio + FastAPI / HTTP serving; encrypted customer-side train packages
@@ -18,17 +18,22 @@ I focus on turning complex AI workflows into stable, usable products with clear 
 
 ## Project Highlights
 
-### 1) hipp-samples — Classification Sample Manager
+### 1) hipp-samples — Sample Manager
 
-Browse dataset pools, pick Gallery items, soft-relabel or pose-split (back / belly / side), and soft-delete — **without rewriting the training folder tree**. Marks and folder indexes live in SQLite for fast resume.
+Browse classification pools, pick Gallery items, soft-relabel or pose-split (back / belly / side), and soft-delete — **without rewriting the training folder tree**. Detection images can be box-annotated on the whole frame; boxes stay in SQLite until you click to write VOC. Marks, folder indexes, and boxes live in SQLite for fast resume.
 
-Open project: **[yinshunyao/hipp-samples](https://github.com/yinshunyao/hipp-samples)** · Release: [v0.1.0](https://github.com/yinshunyao/hipp-samples/releases/tag/v0.1.0)
+Open project: **[yinshunyao/hipp-samples](https://github.com/yinshunyao/hipp-samples)** · Promo: [hipp.site/samples/](http://hipp.site/samples/) · Release: [v0.2.0](https://github.com/yinshunyao/hipp-samples/releases/tag/v0.2.0)
 
 ![hipp-samples Gallery grid](./hipp-samples-gallery.jpg)
+
+![hipp-samples page actions and pagination](./hipp-samples-pagination.jpg)
+
+![hipp-samples whole-image VOC boxes](./hipp-samples-annotate.jpg)
 
 - **Curate in place**: mark / unmark Gallery samples; source folders stay put
 - **Soft labels**: relabel class or split pose subtypes without moving files
 - **Soft-delete for audit**: hide bad samples from train views; files remain on disk
+- **Whole-image boxes**: edit VOC xyxy boxes; write XML only from the page button
 - **Throughput**: page-level mark / unmark / pose-split; export / import packs; numbered pager for multi-thousand pools
 
 ### 2) Insect Pest Recognition — Train-to-Serve CV Platform
@@ -124,6 +129,7 @@ Company site for **成都智臻善算科技有限公司**: [hipp.site](http://hi
 
 | Path | Product |
 |:---|:---|
+| [/samples/](http://hipp.site/samples/) | hipp-samples promo page (open-source sample manager; source on GitHub) |
 | [/cv/](http://hipp.site/cv/) | Visual asset shelf (datasets / models / inference APIs) |
 | [/metric/](http://hipp.site/metric/) | Model evaluation & collaborative review |
 | [/or/](http://hipp.site/or/) | Requirements analysis |
@@ -134,7 +140,7 @@ Company site for **成都智臻善算科技有限公司**: [hipp.site](http://hi
 
 | Repo | Description |
 |:---|:---|
-| [yinshunyao/hipp-samples](https://github.com/yinshunyao/hipp-samples) | Classification sample manager (Gallery / soft relabel / soft-delete) |
+| [yinshunyao/hipp-samples](https://github.com/yinshunyao/hipp-samples) | Sample manager (Gallery / soft relabel / VOC boxes) |
 | [yinshunyao/script](https://github.com/yinshunyao/script) | Insect pest config-driven multi-root inference (Gradio + REST) |
 | [yinshunyao/scanly](https://github.com/yinshunyao/scanly) | Furniture edge-banding defect train / eval / edge serve |
 | [yinshunyao/hipp-metric](https://github.com/yinshunyao/hipp-metric) | Model evaluation & human review (metrics from ground truth) |
